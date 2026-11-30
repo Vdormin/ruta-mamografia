@@ -4,49 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>"Ruta de la Mamografía" - Caracas</title>
-    
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
     <style>
         body { margin: 10px; padding: 0; font-family: Arial, sans-serif; }
-        
-        header { 
-            background-color: #d81b60; 
-            color: white; 
-            text-align: center; 
-            padding: 15px; 
-            border-radius: 8px 8px 0 0;
-        }
-        
+        header { background-color: #d81b60; color: white; text-align: center; padding: 15px; }
         h1 { margin: 0; font-size: 20px; }
-        
-        /* Estilo para la tarjeta informativa (Opción 2) */
-        .info-card {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-left: 4px solid #d81b60;
-            padding: 12px 15px;
-            margin: 0 0 10px 0;
-            border-radius: 0 0 8px 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .info-card p {
-            margin: 0;
-            font-size: 13.5px;
-            color: #444;
-            line-height: 1.4;
-        }
-
-        .info-icon {
-            font-size: 18px;
-        }
-
-        #mapa { height: 80vh; width: 100%; border-radius: 8px; } 
-        
-        /* Estilo para que las imágenes se ajusten al popup */
+        #mapa { height: 85vh; width: 100%; }
         .clinic-img { width: 100%; max-width: 250px; border-radius: 8px; margin: 8px 0; object-fit: cover; }
     </style>
 </head>
@@ -56,52 +19,78 @@
         <h1>"Ruta de la Mamografía" - Caracas</h1>
     </header>
 
-    <!-- Tarjeta Informativa (Opción 2) -->
-    <div class="info-card">
-        <span class="info-icon">📍</span>
-        <p>Aquí puedes encontrar los centros de salud más cercanos a tu localidad donde podrás realizarte la mamografía.</p>
-    </div>
-
     <div id="mapa"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        var map = L.map('mapa').setView([10.496, -66.878], 15);
+        // Zoom 12 para ver toda Caracas
+        var map = L.map('mapa').setView([10.496, -66.878], 12);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // Estilo uniforme para todos los marcadores (Rosados y grandes)
-        var estiloPink = {
-            color: '#ffffff',       // Borde blanco
-            weight: 3,              // Grosor del borde
-            fillColor: '#d81b60',   // Color del encabezado
-            fillOpacity: 0.9,
-            radius: 16              // Tamaño del marcador
-        };
+        // Array con todas las clínicas - añadir una nueva = añadir un objeto
+        var clinicas = [
+            {
+                nombre: "Policlínica Méndez Gimón",
+                coords: [10.5042, -66.8837],
+                direccion: "Av. Andrés Bello, Las Palmas.",
+                telefono: "0212-7085100 opción 3",
+                instagram: "@mendezgimon",
+                horario: "Lunes a viernes",
+                imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBLVRn208Hp12ZJ8arSbPTVBe5QeyGdLsYRB4GlrjKQqrESWK7WNUK32M&s=10"
+            },
+            {
+                nombre: "Instituto Clínico La Florida",
+                coords: [10.4975, -66.8804],
+                direccion: "Av. Los Samanes, La Florida.",
+                telefono: "0212-7066111 / 0212-7066261",
+                instagram: "@lafloridainstitutoclinico",
+                horario: "Lun - Vie, 7:00 am - 7:00 pm",
+                imagen: "https://iclaflorida.com/wp-content/uploads/2024/03/home@iclaflorida-e1710950332191.jpeg"
+            },
+            {
+                nombre: "Clínica Santiago de León",
+                coords: [10.4938, -66.8772],
+                direccion: "Av. Libertador, Sabana Grande.",
+                telefono: "0212-3081900",
+                instagram: "@csantiagodeleon",
+                horario: "Lun - Vie, 8:00 am - 12:00 pm",
+                imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC4rba48WBCJf6OLpLno4-NdUCNWz8nuZJ2z0oEWXlCoQb5LiQ1v4QFFDJ&s=10"
+            },
+            {
+                nombre: "VIDAMED",
+                coords: [10.4925, -66.8761],
+                direccion: "Av. Fco. Solano López con Calle El Cristo.",
+                telefono: "0412-7561083",
+                instagram: "@vidamedcaracas",
+                horario: "Lun - Vie, 8:00 am – 4:00 pm",
+                imagen: "https://ve.tumedico.com/content/eservice/eservice/gallery/81-36-eservicegrande.jpg"
+            },
+            {
+                nombre: "Centro Diagnóstico Más Salud",
+                coords: [10.4915, -66.8745],
+                direccion: "Torre Ofigarel, Calle Las Flores, Sabana Grande.",
+                telefono: "0412-2020184 / 0212-7625775",
+                instagram: "@cdmassalud",
+                horario: "Lun-Vie 8am–4pm, Sáb 8am–1pm",
+                imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMhMMkBqWmtXjZmYIcXogiqijAQyTIcG0DpbKL0HG0yWZAcqNs-fq8k9s&s=10"
+            }
+            // 👇 Aquí añades las nuevas clínicas
+        ];
 
-        // Policlínica Méndez Gimón
-        var pin1 = L.circleMarker([10.5042, -66.8837], estiloPink).addTo(map);
-        pin1.bindPopup("<b>Policlínica Méndez Gimón</b><br><img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBLVRn208Hp12ZJ8arSbPTVBe5QeyGdLsYRB4GlrjKQqrESWK7WNUK32M&s=10' class='clinic-img' alt='Policlínica Méndez Gimón'><br>Av. Andrés Bello, Las Palmas.<br>Tel: 0212-7085100 opción 3<br>IG: @mendezgimon<br>Horario: Lunes a viernes");
-
-        // Instituto Clínico La Florida
-        var pin2 = L.circleMarker([10.4975, -66.8804], estiloPink).addTo(map);
-        pin2.bindPopup("<b>Instituto Clínico La Florida</b><br><img src='https://iclaflorida.com/wp-content/uploads/2024/03/home@iclaflorida-e1710950332191.jpeg' class='clinic-img' alt='La Florida'><br>Av. Los Samanes, La Florida.<br>Tel: 0212-7066111 / 0212-7066261<br>IG: @lafloridainstitutoclinico<br>Horario: Lun - Vie, 7:00 am - 7:00 pm");
-
-        // Clínica Santiago de León
-        var pin3 = L.circleMarker([10.4938, -66.8772], estiloPink).addTo(map);
-        pin3.bindPopup("<b>Clínica Santiago de León</b><br><img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC4rba48WBCJf6OLpLno4-NdUCNWz8nuZJ2z0oEWXlCoQb5LiQ1v4QFFDJ&s=10' class='clinic-img' alt='Clínica Santiago de León'><br>Av. Libertador, Sabana Grande.<br>Tel: 0212-3081900<br>IG: @csantiagodeleon<br>Horario: Lun - Vie, 8:00 am - 12:00 pm");
-
-        // VIDAMED
-        var pin4 = L.circleMarker([10.4925, -66.8761], estiloPink).addTo(map);
-        pin4.bindPopup("<b>VIDAMED</b><br><img src='https://ve.tumedico.com/content/eservice/eservice/gallery/81-36-eservicegrande.jpg' class='clinic-img' alt='VIDAMED'><br>Av. Fco. Solano López con Calle El Cristo.<br>Tel: 0412-7561083<br>IG: @vidamedcaracas<br>Horario: Lun - Vie, 8:00 am – 4:00 pm");
-
-        // Centro Diagnóstico Más Salud
-        var pin5 = L.circleMarker([10.4915, -66.8745], estiloPink).addTo(map);
-        pin5.bindPopup("<b>Centro Diagnóstico Más Salud</b><br><img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMhMMkBqWmtXjZmYIcXogiqijAQyTIcG0DpbKL0HG0yWZAcqNs-fq8k9s&s=10' class='clinic-img' alt='Más Salud'><br>Torre Ofigarel, Calle Las Flores, Sabana Grande.<br>Tel: 0412-2020184 / 0212-7625775<br>IG: @cdmassalud<br>Horario: Lun-Vie 8am–4pm, Sáb 8am–1pm");
-
+        // Crear marcadores automáticamente
+        clinicas.forEach(function(c) {
+            var marcador = L.marker(c.coords).addTo(map);
+            var html = "<b>" + c.nombre + "</b><br>";
+            if (c.imagen)     html += "<img src='" + c.imagen + "' class='clinic-img' alt='" + c.nombre + "'><br>";
+            if (c.direccion)  html += c.direccion + "<br>";
+            if (c.telefono)   html += "Tel: " + c.telefono + "<br>";
+            if (c.instagram)  html += "IG: " + c.instagram + "<br>";
+            if (c.horario)    html += "Horario: " + c.horario;
+            marcador.bindPopup(html);
+        });
     </script>
-
 </body>
 </html>
