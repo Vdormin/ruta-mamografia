@@ -23,18 +23,18 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // Zoom 12 para ver toda Caracas
-        // Definimos los límites geográficos de Caracas (Suroeste y Noreste)
+        // Límites ajustados basados en la foto (Centro-Este de Caracas)
         var limitesCaracas = L.latLngBounds(
-            [10.38, -67.05], // Esquina Suroeste (Cerca de Caricuao / El Valle)
-            [10.58, -66.70]  // Esquina Noreste (Cerca de Petare / La Urbina)
+            [10.468, -66.920], // Suroeste: Bello Monte / San Agustín
+            [10.522, -66.830]  // Noreste: Altamira / Los Dos Caminos
         );
 
         var map = L.map('mapa', {
-            maxBounds: limitesCaracas,       // Limita el área de arrastre
-            maxBoundsViscosity: 1.0,         // Hace que el mapa "rebote" si intentan salir
-            minZoom: 11                      // Impide alejarse más allá del nivel 11
-        }).setView([10.496, -66.878], 12);
+            maxBounds: limitesCaracas,       // Encierra el mapa en esta área
+            maxBoundsViscosity: 1.0,         // Hace el borde "sólido"
+            minZoom: 13,                     // Bloquea el alejamiento (el nivel de tu foto)
+            maxZoom: 18                      // (Opcional) Limita qué tanto pueden acercarse
+        }).setView([10.496, -66.878], 13);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap'
