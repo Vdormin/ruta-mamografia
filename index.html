@@ -88,17 +88,37 @@
             }
         ];
 
-        // Crear marcadores automáticamente
+        // 1. Icono personalizado (Pin rosa con SVG)
+        var pinkIcon = L.icon({
+            iconUrl: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="%23d81b60" stroke="%23ffffff" stroke-width="2" d="M16 2C9.4 2 4 7.4 4 14c0 7.5 12 16 12 16s12-8.5 12-16c0-6.6-5.4-12-12-12z"/><circle cx="16" cy="14" r="4" fill="%23ffffff"/></svg>',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        });
+
+        // 2. Variable para calcular los límites del mapa
+        var bounds = L.latLngBounds();
+
+        // 3. Crear marcadores automáticamente
         clinicas.forEach(function(c) {
-            var marcador = L.marker(c.coords).addTo(map);
+            // Añadimos la coordenada al cálculo de límites
+            bounds.extend(c.coords);
+
+            // Usamos el icono personalizado aquí 👇
+            var marcador = L.marker(c.coords, {icon: pinkIcon}).addTo(map);
+
             var html = "<b>" + c.nombre + "</b><br>";
             if (c.imagen)     html += "<img src='" + c.imagen + "' class='clinic-img' alt='" + c.nombre + "'><br>";
             if (c.direccion)  html += c.direccion + "<br>";
             if (c.telefono)   html += "Tel: " + c.telefono + "<br>";
             if (c.instagram)  html += "IG: " + c.instagram + "<br>";
             if (c.horario)    html += "Horario: " + c.horario;
+
             marcador.bindPopup(html);
         });
+
+        // 4. Autozoom: ajusta el mapa para que todos los pines se vean
+        map.fitBounds(bounds, { padding: [50, 50] });
     </script>
 </body>
 </html>
